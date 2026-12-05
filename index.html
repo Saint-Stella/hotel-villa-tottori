@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>鳥取県鳥取市のホテル｜ホテル ヴィラ 鳥取【公式】</title>
 <!-- SEO メタタグ -->
-<meta name="description" content="鳥取駅から徒歩17分のホテル「ホテル ヴィラ 鳥取」公式サイト。深夜1時以降のチェックインで宿泊料金1,000円引き。Wi-Fi完備・クレジットカード利用OK。デート・観光・女子会・ビジネス利用まで幅広く歓迎。全日チェックアウト12:00。">
+<meta name="description" content="鳥取駅から徒歩17分のホテル「ホテル ヴィラ 鳥取」公式サイト。年末年始・クリスマスも営業。金・土・祝前は最大14時間ステイの宿泊プラン。Wi-Fi完備・クレジットカード利用OK。デート・観光・女子会・ビジネス利用まで幅広く歓迎。全日チェックアウト12:00。">
 <meta name="keywords" content="鳥取市 ホテル, 鳥取駅 ホテル, 鳥取 ラブホテル, ホテル ヴィラ 鳥取, 鳥取 デートスポット, 鳥取 観光 ホテル, 鳥取 女子会 ホテル">
 <meta name="robots" content="index, follow">
 
@@ -618,14 +618,45 @@
     .nav-logo-text .nav-logo-company { font-size: .5rem; }
     .nav-tel a { font-size: .9rem; }
   }
+
+  /* ── 追加：特別プラン／営業時間／ご予約／写真 ── */
+  .discount-box .d-price { font-family:'Cormorant Garamond','Noto Sans JP',serif; font-size:clamp(1.8rem,5vw,3rem); color:var(--red-accent); font-weight:600; letter-spacing:.04em; margin-top:14px; }
+  .hero-tel { display:inline-block; margin-top:28px; padding:16px 38px; background:var(--red-accent); color:#fff; text-decoration:none; font-family:'Noto Sans JP',sans-serif; font-size:1.05rem; letter-spacing:.08em; box-shadow:0 6px 18px rgba(0,0,0,.2); opacity:0; animation:fadeUp .9s 1.3s forwards; }
+  .hero-tel small { display:block; margin-top:4px; font-size:.68rem; opacity:.9; letter-spacing:.1em; }
+  .price-table tr.hours-off td { background:rgba(139,32,50,.06); }
+  #reserve { background:var(--dark-2); }
+  .reserve-box { margin-top:50px; padding:44px 30px; text-align:center; background:rgba(255,255,255,.7); border:1px solid rgba(169,124,62,.35); }
+  .reserve-box .r-lead { font-family:'Noto Sans JP',sans-serif; font-size:clamp(.95rem,2.6vw,1.15rem); line-height:2; }
+  .reserve-box .r-lead strong { color:var(--red-accent); }
+  .reserve-box .r-tel { display:block; margin:14px 0 6px; font-family:'Noto Sans JP',sans-serif; font-size:clamp(1.8rem,5vw,2.8rem); color:var(--gold); text-decoration:none; letter-spacing:.06em; }
+  .reserve-box .r-sub { font-family:'Noto Sans JP',sans-serif; font-size:.74rem; color:var(--text-muted); }
+  .reserve-box .r-sub a { color:var(--gold-light); }
+  .happy-box { margin-top:24px; padding:28px 30px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; border:1px solid rgba(169,124,62,.25); background:rgba(169,124,62,.04); }
+  .happy-box h4 { font-family:'Cormorant Garamond','Noto Serif JP',serif; font-size:1.1rem; color:var(--gold-light); margin-bottom:6px; }
+  .happy-box p { font-family:'Noto Sans JP',sans-serif; font-size:.74rem; color:var(--text-muted); line-height:1.9; }
+  .happy-link { font-family:'Noto Sans JP',sans-serif; font-size:.8rem; letter-spacing:.1em; padding:12px 26px; border:1px solid var(--gold); color:var(--gold-light); text-decoration:none; transition:background .3s,color .3s; }
+  .happy-link:hover { background:var(--gold); color:#fff; }
+  .photo-groups { margin-top:50px; display:flex; flex-direction:column; gap:36px; }
+  .photo-group h4, .rooms-sub { font-family:'Cormorant Garamond','Noto Serif JP',serif; font-size:1.15rem; letter-spacing:.1em; color:var(--gold-light); margin-bottom:14px; font-weight:600; }
+  .rooms-sub { margin-top:64px; }
+  .photo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:6px; }
+  .photo-grid figure { margin:0; aspect-ratio:4/3; overflow:hidden; background:var(--dark-3); }
+  .photo-grid img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+  .photo-grid figure:hover img { transform:scale(1.04); }
+  .photo-grid .room-img-fallback { display:flex; height:100%; }
+  .rooms-grid-12 { grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; margin-top:0; }
+  .room-photos { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+  .room-photos .room-img-wrap { height:170px; }
+  .room-photos .room-img-fallback { font-size:.72rem; letter-spacing:.08em; }
+  .rooms-grid-12 .room-info { padding:14px 20px; }
 </style>
 </head>
 <body>
 
 <!-- TOP BANNER -->
 <div class="price-top-banner">
-  <span>🌙 深夜1時以降のチェックインで宿泊料金 <strong>1,000円引き</strong></span>
-  <span>📶 Wi-Fi完備　💳 カード利用OK</span>
+  <span>🎄 年末年始・クリスマスも<strong>営業中！</strong></span>
+  <span>🛏 金・土・祝前 最大14時間ステイ <strong>￥7,880〜</strong></span>
 </div>
 
 <!-- NAV -->
@@ -641,8 +672,9 @@
     </div>
   </div>
   <ul class="nav-links">
-    <li><a href="#discount">深夜割引</a></li>
+    <li><a href="#special">特別プラン</a></li>
     <li><a href="#price">料金</a></li>
+    <li><a href="#reserve">ご予約</a></li>
     <li><a href="#facilities">設備</a></li>
     <li><a href="#appeal">特徴</a></li>
     <li><a href="#target">ご利用シーン</a></li>
@@ -670,8 +702,8 @@
   <div class="hero-badges">
     <span class="badge">Wi-Fi完備</span>
     <span class="badge">クレカ利用OK</span>
-    <span class="badge">会員割引あり</span>
-    <span class="badge">深夜宿泊割引あり</span>
+    <span class="badge">メンバー特典あり</span>
+    <span class="badge">年末年始・クリスマス営業</span>
     <span class="badge">鳥取駅 徒歩17分</span>
   </div>
 
@@ -682,9 +714,9 @@
       <span class="h-note">全日共通</span>
     </div>
     <div class="highlight-card">
-      <span class="h-label">深夜宿泊料金</span>
-      <div class="h-value">1,000円引き</div>
-      <span class="h-note">深夜1時以降チェックイン</span>
+      <span class="h-label">金・土・祝前の宿泊</span>
+      <div class="h-value">￥7,880〜</div>
+      <span class="h-note">最大14時間ステイ</span>
     </div>
     <div class="highlight-card">
       <span class="h-label">アクセス</span>
@@ -692,18 +724,25 @@
       <span class="h-note">JR鳥取駅 北出口より</span>
     </div>
   </div>
-  <p class="hero-note">※ 深夜宿泊料金割引は金・土・祝前日のご利用を除きます</p>
+  <p class="hero-note">※ 営業時間は「営業時間のご案内」をご確認ください（毎週火曜 0:00〜9:00は清掃・メンテナンスのため休業）</p>
+  <a class="hero-tel" href="tel:0857211870">📞 ご予約はお電話で　0857-21-1870<small>「ホームページを見た」とお伝えください</small></a>
 </section>
 
-<!-- LATE-NIGHT DISCOUNT -->
-<section id="discount">
+<!-- SPECIAL (年末年始・クリスマス／金土祝前プラン) -->
+<section id="special">
   <div class="container">
-    <span class="section-label">お得な情報</span>
-    <h2 class="section-title">深夜宿泊料金<br>割引サービス</h2>
+    <span class="section-label">特別なご案内</span>
+    <h2 class="section-title">年末年始・クリスマスも<br>営業しています</h2>
     <div class="discount-box">
-      <span class="d-label">Night Discount</span>
-      <p class="d-main">深夜<strong>1時</strong>以降にチェックインすると<br>宿泊料金が<strong>1,000円引き</strong></p>
-      <p class="d-sub">※ 金・土・祝前日のご利用は対象外となります</p>
+      <span class="d-label">Christmas &amp; New Year</span>
+      <p class="d-main">年末年始・クリスマスも<strong>営業中！</strong><br>特別な一夜を、ホテルヴィラ鳥取で。</p>
+      <p class="d-sub">※ クリスマス・年末年始は休まず24時間営業いたします</p>
+    </div>
+    <div class="discount-box" style="margin-top:24px">
+      <span class="d-label">Fri · Sat · Holiday Eve</span>
+      <p class="d-main"><strong>最大14時間ステイ</strong>でこの価格！</p>
+      <p class="d-price">￥7,880 〜 ￥8,960</p>
+      <p class="d-sub">金・土・祝前の宿泊プラン／22:00〜翌12:00の間で最大14時間ご利用いただけます。お得にお泊まりください。</p>
     </div>
   </div>
 </section>
@@ -748,10 +787,49 @@
       </table>
     </div>
 
-    <p class="price-note-block">
-      延長料金：全日 880円／30分<br>
-      ※深夜1時以降のチェックインで宿泊料金1,000円引き（金・土・祝前日を除く）
+    <div class="price-table-wrap" id="hours" style="margin-top:24px">
+      <div class="price-header">営業時間のご案内</div>
+      <table class="price-table">
+        <thead><tr><th>曜日</th><th>営業時間</th></tr></thead>
+        <tbody>
+          <tr><td>月曜日</td><td>0:00 〜 24:00（24:00にて一旦クローズ）</td></tr>
+          <tr class="hours-off"><td>火曜日</td><td>9:00 〜 24:00（0:00〜9:00は清掃・メンテナンス休業）</td></tr>
+          <tr><td>水曜日</td><td>24時間営業</td></tr>
+          <tr><td>木曜日</td><td>24時間営業</td></tr>
+          <tr><td>金曜日</td><td>24時間営業</td></tr>
+          <tr><td>土曜日</td><td>24時間営業</td></tr>
+          <tr><td>日曜日</td><td>24時間営業</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="price-note-block" style="margin-top:14px">
+      ※お客様により快適にお過ごしいただくため、毎週火曜 0:00〜9:00 に清掃・メンテナンスを実施しております。<br>
+      ※クリスマス・年末年始は休まず24時間営業いたします。
     </p>
+
+    <p class="price-note-block">
+      延長料金：全日 880円／30分
+    </p>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section id="reserve">
+  <div class="container">
+    <span class="section-label">ご予約</span>
+    <h2 class="section-title">ご予約はお電話で</h2>
+    <div class="reserve-box">
+      <p class="r-lead">ご予約はお電話にて承っております。<br><strong>「ホームページを見た」</strong>とお伝えください。</p>
+      <a class="r-tel" href="tel:0857211870">📞 0857-21-1870</a>
+      <p class="r-sub">営業時間は<a href="#hours">「営業時間のご案内」</a>をご確認ください</p>
+    </div>
+    <div class="happy-box">
+      <div>
+        <h4>ハッピーホテルでホテル情報を見る</h4>
+        <p>ホテル ヴィラ 鳥取の情報は「ハッピーホテル」でもご覧いただけます。<br>※ハッピーホテルでのネット予約はできません。ご予約はお電話にてお願いいたします。</p>
+      </div>
+      <a class="happy-link" href="https://happyhotel.jp/hotels/611490" target="_blank" rel="noopener">ハッピーホテルを見る →</a>
+    </div>
   </div>
 </section>
 
@@ -822,8 +900,8 @@
         <p>現金だけでなくクレジットカードでのお支払いにも対応しています。</p>
       </div>
       <div class="appeal-card">
-        <h3>会員割引</h3>
-        <p>メンバーになると、ご利用料金がお得になる割引特典をご用意。詳しくは「その他情報」をご覧ください。</p>
+        <h3>メンバー特典</h3>
+        <p>メンバーになると、ルームサービスがメンバー料金に。ポイントに応じて商品との交換もできます。詳しくは「その他情報」をご覧ください。</p>
       </div>
     </div>
   </div>
@@ -888,40 +966,110 @@
   <div class="container">
     <span class="section-label">お部屋</span>
     <h2 class="section-title">お部屋のご紹介</h2>
-    <div class="rooms-grid" style="margin-top:60px">
+
+    <!--
+      【外観・エントランス・内観の写真】
+      GitHubの images/ フォルダに、次の名前でアップロードするだけで自動で増えます（HTMLの編集は不要）。
+        外観      : images/exterior_01.jpg, exterior_02.jpg, exterior_03.jpg ...
+        エントランス: images/entrance_01.jpg, entrance_02.jpg ...
+        内観      : images/interior_01.jpg, interior_02.jpg ...
+      ※番号は01から途切れないように付けてください（jpg / png / webp 対応）
+    -->
+    <div class="photo-groups">
+      <div class="photo-group" data-prefix="exterior" data-label="外観"><h4>外観</h4><div class="photo-grid"></div></div>
+      <div class="photo-group" data-prefix="entrance" data-label="エントランス"><h4>エントランス</h4><div class="photo-grid"></div></div>
+      <div class="photo-group" data-prefix="interior" data-label="内観"><h4>内観</h4><div class="photo-grid"></div></div>
+    </div>
+
+    <!--
+      【客室の写真】1部屋につき2枚。rooms/ フォルダに room01_1.jpg, room01_2.jpg ... の名前でアップロードしてください。
+      部屋番号を変える場合は、下の「ROOM 01」の表示と、画像のファイル名（src）を同じ番号に書き換えてください。
+    -->
+    <h3 class="rooms-sub">客室</h3>
+    <div class="rooms-grid rooms-grid-12">
       <div class="room-card">
-        <div class="room-img-wrap">
-          <!-- 【差し替え方法】GitHubに画像をアップロード後、下のsrc=""の中にファイル名を入力してください -->
-          <!-- 例: src="villa_outlook.jpg" -->
-          <img src="villa_outlook.jpg" alt="外観・エントランス" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="room-img-fallback">画像挿入エリア<br>外観・エントランス</div>
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room01_1.jpg" alt="ROOM 01 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room01_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room01_2.jpg" alt="ROOM 01 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room01_2.jpg</div></div>
         </div>
-        <div class="room-info">
-          <h3>外観・エントランス</h3>
-          <p>鳥取駅からアクセスしやすい立地にあるホテル ヴィラの外観です。</p>
-        </div>
+        <div class="room-info"><h3>ROOM 01</h3></div>
       </div>
       <div class="room-card">
-        <div class="room-img-wrap">
-          <!-- 例: src="villa_room.jpg" -->
-          <img src="villa_room.jpg" alt="スタンダードルーム" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="room-img-fallback">画像挿入エリア<br>スタンダードルーム</div>
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room02_1.jpg" alt="ROOM 02 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room02_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room02_2.jpg" alt="ROOM 02 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room02_2.jpg</div></div>
         </div>
-        <div class="room-info">
-          <h3>スタンダードルーム</h3>
-          <p>清潔感のあるお部屋で、日々の疲れをゆったりと癒せます。</p>
-        </div>
+        <div class="room-info"><h3>ROOM 02</h3></div>
       </div>
       <div class="room-card">
-        <div class="room-img-wrap">
-          <!-- 例: src="villa_room2.jpg" -->
-          <img src="villa_room2.jpg" alt="プレミアムルーム" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="room-img-fallback">画像挿入エリア<br>プレミアムルーム</div>
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room03_1.jpg" alt="ROOM 03 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room03_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room03_2.jpg" alt="ROOM 03 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room03_2.jpg</div></div>
         </div>
-        <div class="room-info">
-          <h3>プレミアムルーム</h3>
-          <p>より上質な設備を備えたお部屋。特別なひとときにおすすめです。</p>
+        <div class="room-info"><h3>ROOM 03</h3></div>
+      </div>
+      <div class="room-card">
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room04_1.jpg" alt="ROOM 04 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room04_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room04_2.jpg" alt="ROOM 04 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room04_2.jpg</div></div>
         </div>
+        <div class="room-info"><h3>ROOM 04</h3></div>
+      </div>
+      <div class="room-card">
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room05_1.jpg" alt="ROOM 05 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room05_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room05_2.jpg" alt="ROOM 05 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room05_2.jpg</div></div>
+        </div>
+        <div class="room-info"><h3>ROOM 05</h3></div>
+      </div>
+      <div class="room-card">
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room06_1.jpg" alt="ROOM 06 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room06_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room06_2.jpg" alt="ROOM 06 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room06_2.jpg</div></div>
+        </div>
+        <div class="room-info"><h3>ROOM 06</h3></div>
+      </div>
+      <div class="room-card">
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room07_1.jpg" alt="ROOM 07 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room07_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room07_2.jpg" alt="ROOM 07 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room07_2.jpg</div></div>
+        </div>
+        <div class="room-info"><h3>ROOM 07</h3></div>
+      </div>
+      <div class="room-card">
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room08_1.jpg" alt="ROOM 08 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room08_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room08_2.jpg" alt="ROOM 08 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room08_2.jpg</div></div>
+        </div>
+        <div class="room-info"><h3>ROOM 08</h3></div>
+      </div>
+      <div class="room-card">
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room09_1.jpg" alt="ROOM 09 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room09_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room09_2.jpg" alt="ROOM 09 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room09_2.jpg</div></div>
+        </div>
+        <div class="room-info"><h3>ROOM 09</h3></div>
+      </div>
+      <div class="room-card">
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room10_1.jpg" alt="ROOM 10 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room10_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room10_2.jpg" alt="ROOM 10 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room10_2.jpg</div></div>
+        </div>
+        <div class="room-info"><h3>ROOM 10</h3></div>
+      </div>
+      <div class="room-card">
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room11_1.jpg" alt="ROOM 11 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room11_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room11_2.jpg" alt="ROOM 11 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room11_2.jpg</div></div>
+        </div>
+        <div class="room-info"><h3>ROOM 11</h3></div>
+      </div>
+      <div class="room-card">
+        <div class="room-photos">
+          <div class="room-img-wrap"><img src="rooms/room12_1.jpg" alt="ROOM 12 写真1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room12_1.jpg</div></div>
+          <div class="room-img-wrap"><img src="rooms/room12_2.jpg" alt="ROOM 12 写真2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>room12_2.jpg</div></div>
+        </div>
+        <div class="room-info"><h3>ROOM 12</h3></div>
       </div>
     </div>
   </div>
@@ -934,7 +1082,7 @@
     <h2 class="section-title">ご利用にあたって</h2>
     <table class="info-table">
       <tr><th>外出情報</th><td>外出可（前払い制）</td></tr>
-      <tr><th>公式予約情報</th><td>予約不可</td></tr>
+      <tr><th>公式予約情報</th><td>お電話にて承っております（0857-21-1870）</td></tr>
       <tr><th>受付方法</th><td>パネル</td></tr>
       <tr><th>支払い方法</th><td>精算機</td></tr>
       <tr><th>ご利用カード</th>
@@ -955,21 +1103,13 @@
 
     <div class="benefit-grid">
       <div class="benefit-card">
-        <h4>クーポンチケット</h4>
-        <p>ご来店されるとお部屋にクーポンチケットが1枚ございます。3枚集めると1,000円割引いたします。</p>
-        <p class="note">※他の割引サービスとの併用不可　※1回3枚限り</p>
-      </div>
-      <div class="benefit-card">
         <h4>メンバー特典</h4>
         <ul>
-          <li>休憩・宿泊の基本料金割引</li>
           <li>ルームサービス（ドリンク・軽食）がメンバー料金</li>
           <li>ポイントに応じて商品と交換</li>
         </ul>
         <p class="note">
-          ポイント加算：休憩・サービスタイム 1P／宿泊 2P（10Pより商品と交換可能）<br>
-          ポイント割引：20P 休憩基本料金割引／40P 宿泊基本料金割引（金・土・祝前は利用不可）<br>
-          ※クーポン割引、深夜割引など他の割引サービスとの併用不可
+          ポイント加算：休憩・サービスタイム 1P／宿泊 2P（10Pより商品と交換可能）
         </p>
       </div>
     </div>
@@ -987,6 +1127,8 @@
         <dd>鳥取県鳥取市御弓町39</dd>
         <dt>電話番号</dt>
         <dd>0857-21-1870</dd>
+        <dt>営業時間</dt>
+        <dd>24時間営業（火曜のみ 9:00〜24:00）<br><a href="#hours" style="color:var(--gold-light)">営業時間のご案内 →</a></dd>
         <dt>交差点</dt>
         <dd>県道323号線「観音院入口」交差点すぐ</dd>
         <dt>最寄り駅</dt>
@@ -1004,8 +1146,8 @@
 
 <!-- CTA -->
 <div class="cta-band">
-  <h2>ご不明な点は<br>お電話でどうぞ</h2>
-  <p>スタッフが対応いたします</p>
+  <h2>ご予約・ご不明な点は<br>お電話でどうぞ</h2>
+  <p>「ホームページを見た」とお伝えください</p>
   <a class="cta-tel" href="tel:0857211870">0857-21-1870</a>
 </div>
 
@@ -1031,8 +1173,37 @@
 <footer>
   <div class="footer-logo">ホテル ヴィラ</div>
   <p>鳥取県鳥取市御弓町39　TEL: 0857-21-1870</p>
+  <p style="margin-top:10px"><a href="https://happyhotel.jp/hotels/611490" target="_blank" rel="noopener" style="color:inherit">ハッピーホテル</a></p>
   <p style="margin-top:10px">© ホテル ヴィラ 鳥取. All rights reserved.</p>
 </footer>
 
+<script>
+// 外観・エントランス・内観の写真を exterior_01.jpg ... の順に自動で読み込みます
+(function(){
+  var exts=['jpg','png','webp'], dir='images/';
+  document.querySelectorAll('.photo-group').forEach(function(g){
+    var p=g.dataset.prefix, label=g.dataset.label, grid=g.querySelector('.photo-grid'), count=0;
+    function add(src,i){
+      var f=document.createElement('figure'), im=document.createElement('img');
+      im.src=src; im.alt='ホテル ヴィラ '+label+' '+i; im.loading='lazy'; f.appendChild(im); grid.appendChild(f);
+    }
+    function tryIdx(i){
+      if(i>40) return;
+      var n=('0'+i).slice(-2), k=0;
+      (function tryExt(){
+        if(k>=exts.length){
+          if(i===1){ var f=document.createElement('figure'); f.innerHTML='<div class="room-img-fallback">画像挿入エリア<br>'+label+'<br>'+p+'_01.jpg</div>'; grid.appendChild(f); }
+          return;
+        }
+        var src=dir+p+'_'+n+'.'+exts[k++], t=new Image();
+        t.onload=function(){ add(src,i); tryIdx(i+1); };
+        t.onerror=tryExt;
+        t.src=src;
+      })();
+    }
+    tryIdx(1);
+  });
+})();
+</script>
 </body>
 </html>
