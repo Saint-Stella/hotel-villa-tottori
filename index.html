@@ -633,6 +633,8 @@
   .photo-groups { margin-top:50px; display:flex; flex-direction:column; gap:36px; }
   .photo-group h4, .rooms-sub { font-family:'Cormorant Garamond','Noto Serif JP',serif; font-size:1.15rem; letter-spacing:.1em; color:var(--gold-light); margin-bottom:14px; font-weight:600; }
   .rooms-sub { margin-top:64px; }
+  .rooms-sub.first { margin-top:50px; }
+  .rooms-grid-12 + .photo-groups { margin-top:64px; }
   .photo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:6px; }
   .photo-grid figure { margin:0; aspect-ratio:4/3; overflow:hidden; background:var(--dark-3); }
   .photo-grid img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
@@ -847,24 +849,10 @@
     <h2 class="section-title">お部屋のご紹介</h2>
 
     <!--
-      【外観・エントランス・内観の写真】
-      GitHubの images/ フォルダに、次の名前でアップロードするだけで自動で増えます（HTMLの編集は不要）。
-        外観      : images/exterior_01.jpg, exterior_02.jpg, exterior_03.jpg ...
-        エントランス: images/entrance_01.jpg, entrance_02.jpg ...
-        内観      : images/interior_01.jpg, interior_02.jpg ...
-      ※番号は01から途切れないように付けてください（jpg / png / webp 対応）
-    -->
-    <div class="photo-groups">
-      <div class="photo-group" data-prefix="exterior" data-label="外観"><h4>外観</h4><div class="photo-grid"></div></div>
-      <div class="photo-group" data-prefix="entrance" data-label="エントランス"><h4>エントランス</h4><div class="photo-grid"></div></div>
-      <div class="photo-group" data-prefix="interior" data-label="内観"><h4>内観</h4><div class="photo-grid"></div></div>
-    </div>
-
-    <!--
       【客室の写真】1部屋につき2枚。rooms/ フォルダに room01_1.jpg, room01_2.jpg ... の名前でアップロードしてください。
       部屋番号を変える場合は、下の「ROOM 01」の表示と、画像のファイル名（src）を同じ番号に書き換えてください。
     -->
-    <h3 class="rooms-sub">客室</h3>
+    <h3 class="rooms-sub first">客室</h3>
     <div class="rooms-grid rooms-grid-12">
       <div class="room-card">
         <div class="room-photos">
@@ -951,6 +939,20 @@
         <div class="room-info"><h3>ROOM 12</h3></div>
       </div>
     </div>
+    <!--
+      【外観・エントランス・内観の写真】
+      GitHubの images/ フォルダに、次の名前でアップロードするだけで自動で増えます（HTMLの編集は不要）。
+        外観      : images/exterior_01.jpg, exterior_02.jpg, exterior_03.jpg ...
+        エントランス: images/entrance_01.jpg, entrance_02.jpg ...
+        内観      : images/interior_01.jpg, interior_02.jpg ...
+      ※番号は01から途切れないように付けてください（jpg / png / webp 対応）
+    -->
+    <div class="photo-groups">
+      <div class="photo-group" data-prefix="interior" data-label="内観"><h4>内観</h4><div class="photo-grid"></div></div>
+      <div class="photo-group" data-prefix="entrance" data-label="エントランス"><h4>エントランス</h4><div class="photo-grid"></div></div>
+      <div class="photo-group" data-prefix="exterior" data-label="外観"><h4>外観</h4><div class="photo-grid"></div></div>
+    </div>
+
   </div>
 </section>
 
