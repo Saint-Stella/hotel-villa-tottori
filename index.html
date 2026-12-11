@@ -380,22 +380,27 @@
   #appeal { background: var(--dark); }
   .appeal-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 1px; margin-top: 60px;
-    border: 1px solid rgba(212,175,55,.25);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; margin-top: 60px;
   }
   .appeal-card {
-    padding: 40px 32px;
+    display: flex; flex-direction: column;
     background: var(--dark);
-    border-right: 1px solid rgba(212,175,55,.15);
-    transition: background .35s;
+    border: 1px solid rgba(212,175,55,.35);   /* 四角い枠 */
+    box-shadow: 0 8px 28px rgba(0,0,0,.45);
+    overflow: hidden;
+    transition: background .35s, border-color .35s;
   }
-  .appeal-card:last-child { border-right: none; }
-  .appeal-card:hover { background: var(--dark-3); }
+  .appeal-card:hover { background: var(--dark-3); border-color: rgba(212,175,55,.6); }
+  .appeal-body { padding: 32px 28px 34px; }
   .appeal-card h3 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
     font-size: 1.3rem; font-weight: 400; letter-spacing: .06em;
-    color: var(--gold-light); margin-bottom: 12px;
+    color: var(--gold-light);
+  }
+  .appeal-line {                               /* 横線 */
+    display: block; width: 100%; height: 1px; margin: 14px 0 16px;
+    background: linear-gradient(90deg, var(--gold), rgba(212,175,55,.15));
   }
   .appeal-card p {
     font-family: 'Noto Sans JP', sans-serif;
@@ -639,7 +644,8 @@
   .photo-grid figure { margin:0; aspect-ratio:4/3; overflow:hidden; background:var(--dark-3); }
   .photo-grid img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
   .photo-grid figure:hover img { transform:scale(1.04); }
-  .photo-grid .room-img-fallback { display:flex; height:100%; }
+  .photo-grid .room-img-fallback { height:100%; }
+  .photo-grid figure { position:relative; }
   .rooms-grid-12 { grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; margin-top:0; }
   .room-photos { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
   .room-photos .room-img-wrap { height:170px; }
@@ -657,6 +663,19 @@
   .happy-warn { display:flex !important; align-items:center; gap:12px; margin-top:14px; padding:12px 18px; background:rgba(139,26,43,.28); border:1px solid rgba(255,138,154,.55); border-left:4px solid var(--red-text); font-size:.92rem !important; font-weight:700; line-height:1.8 !important; color:#fff !important; letter-spacing:.04em; }
   .happy-warn strong { color:var(--red-text); font-size:1.08em; }
   .happy-warn .hw-icon { flex:none; width:26px; height:26px; border-radius:50%; background:var(--red-text); color:#1a0508; font-weight:900; display:inline-flex; align-items:center; justify-content:center; font-size:.95rem; }
+  /* ── 画像拡大（ライトボックス） ── */
+  .room-img-wrap img, .photo-grid img { cursor: zoom-in; }
+  .lb { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.92); padding:56px 64px; }
+  .lb.open { display:flex; }
+  .lb img { max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 10px 40px rgba(0,0,0,.6); }
+  .lb button { position:absolute; background:none; border:1px solid rgba(212,175,55,.5); color:var(--gold-light); width:44px; height:44px; border-radius:50%; font-size:1.3rem; line-height:1; cursor:pointer; transition:background .3s,color .3s; }
+  .lb button:hover { background:var(--gold); color:#0d0d0d; }
+  .lb-close { top:16px; right:16px; }
+  .lb-prev { left:12px; top:50%; transform:translateY(-50%); }
+  .lb-next { right:12px; top:50%; transform:translateY(-50%); }
+  .lb-count { position:absolute; bottom:16px; left:0; right:0; text-align:center; font-family:'Noto Sans JP',sans-serif; font-size:.72rem; letter-spacing:.14em; color:var(--text-muted); }
+  .lb.single .lb-prev, .lb.single .lb-next, .lb.single .lb-count { display:none; }
+  @media (max-width:600px){ .lb { padding:56px 8px; } .lb-prev { left:6px; } .lb-next { right:6px; } }
 </style>
 </head>
 <body>
@@ -919,17 +938,34 @@
       </div>
     </div>
     <!--
-      【外観・エントランス・内観の写真】
-      GitHubの images/ フォルダに、次の名前でアップロードするだけで自動で増えます（HTMLの編集は不要）。
-        外観      : images/exterior_01.jpg, exterior_02.jpg, exterior_03.jpg ...
-        エントランス: images/entrance_01.jpg, entrance_02.jpg ...
-        内観      : images/interior_01.jpg, interior_02.jpg ...
-      ※番号は01から途切れないように付けてください（jpg / png / webp 対応）
+      【内観・エントランス・外観の写真】客室と同じく、HTMLを直接編集して管理します。
+        ・画像を差し替える  : <img src="images/interior_01.jpg"> の images/... の部分を書き換える
+        ・枚数を増やす      : <figure> ～ </figure> を1つ丸ごとコピーして、番号とファイル名を変える
+        ・枚数を減らす      : 不要な <figure> ～ </figure> を削除する
+        ・画像がまだ無い枠   : 「画像挿入エリア」と表示されます
     -->
     <div class="photo-groups">
-      <div class="photo-group" data-prefix="interior" data-label="内観"><h4>内観</h4><div class="photo-grid"></div></div>
-      <div class="photo-group" data-prefix="entrance" data-label="エントランス"><h4>エントランス</h4><div class="photo-grid"></div></div>
-      <div class="photo-group" data-prefix="exterior" data-label="外観"><h4>外観</h4><div class="photo-grid"></div></div>
+      <div class="photo-group">
+        <h4>内観</h4>
+        <div class="photo-grid">
+        <figure><img src="inside_1.jpg" alt="ホテル ヴィラ 内観 1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>interior_01.jpg</div></figure>
+        <figure><img src="inside_2.jpg" alt="ホテル ヴィラ 内観 2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>interior_02.jpg</div></figure>
+        </div>
+      </div>
+      <div class="photo-group">
+        <h4>エントランス</h4>
+        <div class="photo-grid">
+        <figure><img src="entrance_01.jpg" alt="ホテル ヴィラ エントランス 1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>entrance_01.jpg</div></figure>
+        <figure><img src="entrance_02.jpg" alt="ホテル ヴィラ エントランス 2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>entrance_02.jpg</div></figure>
+        </div>
+      </div>
+      <div class="photo-group">
+        <h4>外観</h4>
+        <div class="photo-grid">
+        <figure><img src="outside_01.jpg" alt="ホテル ヴィラ 外観 1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>exterior_01.jpg</div></figure>
+        <figure><img src="outside_02.jpg" alt="ホテル ヴィラ 外観 2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="room-img-fallback">画像挿入エリア<br>exterior_02.jpg</div></figure>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -982,28 +1018,46 @@
     <h2 class="section-title">選ばれる理由</h2>
     <div class="appeal-grid">
       <div class="appeal-card">
-        <h3>鳥取駅から徒歩17分</h3>
-        <p>JR山陰本線 鳥取駅の北出口から徒歩17分。観光にもビジネスにも便利な立地です。</p>
+        <div class="appeal-body">
+          <h3>鳥取駅から徒歩17分</h3>
+          <span class="appeal-line"></span>
+          <p>JR山陰本線 鳥取駅の北出口から徒歩17分。観光にもビジネスにも便利な立地です。</p>
+        </div>
       </div>
       <div class="appeal-card">
-        <h3>清潔感のある客室</h3>
-        <p>隅々まで手入れの行き届いた、快適で清潔な客室をご用意しています。</p>
+        <div class="appeal-body">
+          <h3>清潔感のある客室</h3>
+          <span class="appeal-line"></span>
+          <p>隅々まで手入れの行き届いた、快適で清潔な客室をご用意しています。</p>
+        </div>
       </div>
       <div class="appeal-card">
-        <h3>全日12時チェックアウト</h3>
-        <p>ご宿泊時のチェックアウトは全日お昼12時まで。ゆっくりとした朝をお過ごしいただけます。</p>
+        <div class="appeal-body">
+          <h3>全日12時チェックアウト</h3>
+          <span class="appeal-line"></span>
+          <p>ご宿泊時のチェックアウトは全日お昼12時まで。ゆっくりとした朝をお過ごしいただけます。</p>
+        </div>
       </div>
       <div class="appeal-card">
-        <h3>Wi-Fi完備</h3>
-        <p>客室内は無料Wi-Fiに対応。ビジネス利用や動画視聴も快適です。</p>
+        <div class="appeal-body">
+          <h3>Wi-Fi完備</h3>
+          <span class="appeal-line"></span>
+          <p>客室内は無料Wi-Fiに対応。ビジネス利用や動画視聴も快適です。</p>
+        </div>
       </div>
       <div class="appeal-card">
-        <h3>クレジットカード利用OK</h3>
-        <p>現金だけでなくクレジットカードでのお支払いにも対応しています。</p>
+        <div class="appeal-body">
+          <h3>クレジットカード利用OK</h3>
+          <span class="appeal-line"></span>
+          <p>現金だけでなくクレジットカードでのお支払いにも対応しています。</p>
+        </div>
       </div>
       <div class="appeal-card">
-        <h3>メンバー特典</h3>
-        <p>メンバーになると、ルームサービスがメンバー料金に。ポイントに応じて商品との交換もできます。詳しくは「その他情報」をご覧ください。</p>
+        <div class="appeal-body">
+          <h3>メンバー特典</h3>
+          <span class="appeal-line"></span>
+          <p>メンバーになると、ルームサービスがメンバー料金に。ポイントに応じて商品との交換もできます。詳しくは「その他情報」をご覧ください。</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1165,31 +1219,46 @@
   <p style="margin-top:10px">© ホテル ヴィラ 鳥取. All rights reserved.</p>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="画像拡大">
+  <button class="lb-close" type="button" aria-label="閉じる">×</button>
+  <button class="lb-prev" type="button" aria-label="前の画像">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-next" type="button" aria-label="次の画像">›</button>
+  <div class="lb-count" id="lb-count"></div>
+</div>
+
 <script>
-// 外観・エントランス・内観の写真を exterior_01.jpg ... の順に自動で読み込みます
+// 客室・内観・エントランス・外観の写真をクリックで拡大表示
 (function(){
-  var exts=['jpg','png','webp'], dir='images/';
-  document.querySelectorAll('.photo-group').forEach(function(g){
-    var p=g.dataset.prefix, label=g.dataset.label, grid=g.querySelector('.photo-grid'), count=0;
-    function add(src,i){
-      var f=document.createElement('figure'), im=document.createElement('img');
-      im.src=src; im.alt='ホテル ヴィラ '+label+' '+i; im.loading='lazy'; f.appendChild(im); grid.appendChild(f);
-    }
-    function tryIdx(i){
-      if(i>40) return;
-      var n=('0'+i).slice(-2), k=0;
-      (function tryExt(){
-        if(k>=exts.length){
-          if(i===1){ var f=document.createElement('figure'); f.innerHTML='<div class="room-img-fallback">画像挿入エリア<br>'+label+'<br>'+p+'_01.jpg</div>'; grid.appendChild(f); }
-          return;
-        }
-        var src=dir+p+'_'+n+'.'+exts[k++], t=new Image();
-        t.onload=function(){ add(src,i); tryIdx(i+1); };
-        t.onerror=tryExt;
-        t.src=src;
-      })();
-    }
-    tryIdx(1);
+  var lb=document.getElementById('lb'), big=document.getElementById('lb-img'), cnt=document.getElementById('lb-count');
+  var list=[], idx=0;
+  function show(i){
+    idx=(i+list.length)%list.length;
+    big.src=list[idx].currentSrc||list[idx].src;
+    big.alt=list[idx].alt;
+    cnt.textContent=(idx+1)+' / '+list.length;
+  }
+  function open(img){
+    var scope=img.closest('.room-card')||img.closest('.photo-grid');
+    list=Array.prototype.filter.call(scope.querySelectorAll('img'),function(im){ return im.style.display!=='none' && im.complete && im.naturalWidth>0; });
+    idx=list.indexOf(img); if(idx<0){ list=[img]; idx=0; }
+    lb.classList.toggle('single',list.length<2);
+    show(idx); lb.classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function close(){ lb.classList.remove('open'); big.src=''; document.body.style.overflow=''; }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.tagName==='IMG' && t.closest('.room-img-wrap, .photo-grid figure') && !lb.contains(t)){ open(t); return; }
+    if(!lb.classList.contains('open')) return;
+    if(t.closest('.lb-prev')) show(idx-1);
+    else if(t.closest('.lb-next')) show(idx+1);
+    else if(t.closest('.lb-close') || t===lb) close();
+  });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowLeft') show(idx-1);
+    else if(e.key==='ArrowRight') show(idx+1);
   });
 })();
 </script>
